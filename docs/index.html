@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grand Python Art Gallery</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- PyScript: brings Python into the browser -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.js"></script>
+
+  <!-- Our own design -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shown until Python has started (main.py removes it) -->
+  <div id="loading" class="overlay">
+    <p class="loading-text">Opening the gallery&hellip;</p>
+  </div>
+
+  <!-- Entrance: name of the collector -->
+  <div id="entrance" class="overlay hidden">
+    <div class="card entrance-card">
+      <p class="eyebrow">Welcome to</p>
+      <h1>The Grand Python<br>Art Gallery</h1>
+      <p class="muted">You start with €500. Bid against a rival collector,
+        commission prints and build your own collection.</p>
+      <input id="name-input" type="text" placeholder="Your collector name" maxlength="24">
+      <button id="enter-btn" class="btn btn-gold">Enter the gallery</button>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">The Grand Python <em>Art Gallery</em></div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Collector</span><span id="collector-name">–</span></div>
+      <div class="stat"><span class="stat-label">Balance</span><span id="balance">€500</span></div>
+      <div class="stat"><span class="stat-label">Owned</span><span id="owned">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- The auction wall -->
+    <section class="room">
+      <p class="eyebrow">Live Auction Room</p>
+      <h2>Tonight's works</h2>
+      <p class="muted">Tap a painting to place a bid. A rival collector is bidding too.</p>
+
+      <div class="wall">
+        <figure class="artwork" data-art="0">
+          <div class="frame"><div class="canvas painting-0"></div><span class="red-dot"></span></div>
+          <figcaption><span class="title"></span><span class="price"></span></figcaption>
+        </figure>
+        <figure class="artwork" data-art="1">
+          <div class="frame"><div class="canvas painting-1"></div><span class="red-dot"></span></div>
+          <figcaption><span class="title"></span><span class="price"></span></figcaption>
+        </figure>
+        <figure class="artwork" data-art="2">
+          <div class="frame"><div class="canvas painting-2"></div><span class="red-dot"></span></div>
+          <figcaption><span class="title"></span><span class="price"></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- The print studio (text-art commission) -->
+    <section class="room studio">
+      <p class="eyebrow">Print Studio</p>
+      <h2>Commission a text-art print</h2>
+      <p class="muted">Every print is made for you by a Python loop. Price: €75.</p>
+      <div class="studio-controls">
+        <button class="btn btn-ghost style-btn selected" data-style="classic">Classic</button>
+        <button class="btn btn-ghost style-btn" data-style="modern">Modern</button>
+        <button class="btn btn-ghost style-btn" data-style="blank">Blank canvas</button>
+        <button id="commission-btn" class="btn btn-gold">Commission (€75)</button>
+      </div>
+    </section>
+
+    <!-- The collection -->
+    <section class="room">
+      <p class="eyebrow">Private Collection</p>
+      <h2>Your collection</h2>
+      <div id="collection" class="collection">
+        <p class="muted empty">Your walls are still empty.</p>
+      </div>
+    </section>
+
+    <div class="leave-row">
+      <button id="leave-btn" class="btn btn-ghost">Leave the gallery</button>
+    </div>
+  </main>
+
+  <!-- Auction dialog -->
+  <div id="auction" class="overlay hidden">
+    <div class="card auction-card">
+      <button id="close-auction" class="close" aria-label="Close">&times;</button>
+      <div class="frame frame-small"><div id="auction-canvas" class="canvas"></div></div>
+      <p class="eyebrow">Lot on auction</p>
+      <h3 id="auction-title"></h3>
+      <p class="muted">Starting price: <span id="auction-price"></span></p>
+      <div class="bid-row">
+        <span class="currency">€</span>
+        <input id="bid-input" type="number" inputmode="decimal" min="0" step="10">
+        <button id="bid-btn" class="btn btn-gold">Place bid</button>
+      </div>
+      <p id="auction-result" class="result"></p>
+    </div>
+  </div>
+
+  <!-- End screen -->
+  <div id="game-over" class="overlay hidden">
+    <div class="card entrance-card">
+      <p class="eyebrow">The gallery is closing</p>
+      <h1>Thank you for visiting</h1>
+      <p id="final-text" class="muted"></p>
+      <button id="restart-btn" class="btn btn-gold">Visit again</button>
+    </div>
+  </div>
+
+  <!-- Short messages -->
+  <div id="toast" class="toast"></div>
+
+  <footer>A school project &middot; game logic written in Python, running in your browser with PyScript &middot; v03</footer>
+
+  <!-- The game logic: our Python file -->
+  <script type="mpy" src="main.py"></script>
+</body>
+</html>
